@@ -53,3 +53,11 @@ Default: `true`
 Specifies whether the [template](#template) should be attached to the custom element's `shadowRoot`. By default it will be, but if you are using the [webcomponents-lite](http://webcomponents.org/polyfills/) polyfill that doesn't support Shadow DOM, you'll want to make this false.
 
 The downside is that you cannot use the `<content>` element without Shadow DOM, but for a lot of applications it's simply not needed.
+
+```js
+Bram.element({
+  tag: 'my-element',
+  template: '#my-template',
+  useShadow: false // The template will be cloned and attached to the element directly.
+});
+```
