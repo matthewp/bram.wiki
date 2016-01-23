@@ -61,3 +61,39 @@ Bram.element({
   useShadow: false // The template will be cloned and attached to the element directly.
 });
 ```
+
+#### props
+
+Type: `Array<string>`
+
+A an array of property names that should be created as Observables. This is useful so that you can set up your application logic in the [created](#created) callback (as you should be) while properties are only added to the element after it has been created. For example:
+
+```js
+Bram.element({
+  tag: 'my-element',
+  template: '#my-template',
+
+  props: ['clicks']
+
+  created: function(){
+    var count = this.clicks
+      .startWith(0)
+      .scan(val => val + 1);
+
+    count.subscribe(count => console.log("Count:", count));
+  }
+});
+
+var el = document.createElement('my-element');
+
+// Pass in an observable as the **clicks** property.
+el.clicks = Rx.Observable.from([1, 2, 3]);
+```
+
+Will produce:
+
+```
+Count: 1
+Count: 2
+Count: 3
+```
