@@ -1,5 +1,11 @@
 # API
 
+- [Bram.element](#bramelementoptions)
+- [Bram.listen](#bramlisten)
+- [Bram.send](#bramsend)
+
+- [Bram.Binding](#brambinding)
+
 ## Bram.element(options)
 
 ```js
