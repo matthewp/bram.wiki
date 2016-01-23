@@ -23,7 +23,15 @@ Bram.element({
 
 Type: `object`
 
-An object with the options used to create your element. The following options are relevant:
+An object with the options used to create your element. The following options are possible:
+
+- [tag](#tag)
+- [template](#template)
+- [useShadow](#useshadow)
+- [props](#props)
+- [created](#created)
+- [attached](#attached)
+- [detached](#detached)
 
 #### tag
 
@@ -35,4 +43,4 @@ The tag name for your element.
 
 Type: `string` or `HTMLTemplateElement`
 
-The element that will be used as the template. Prior to the `created` callback being called, the template will be cloned and appended to the element's shadowRoot (If `useShadow` is `false` it will be appended as a child of the element).
+The element that will be used as the template. Prior to the [created](#created) callback being called, the template will be cloned and appended to the element's shadowRoot (If [useShadow](#useshadow) is `false` it will be appended as a child of the element).
