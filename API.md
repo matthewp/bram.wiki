@@ -1,0 +1,32 @@
+# API
+
+## Bram.element(options)
+
+```js
+Bram.element({
+  tag: 'my-element',
+  template: '#template-id',
+
+  created: function(){
+
+  }
+});
+```
+
+### options
+
+Type: `object`
+
+An object with the options used to create your element. The following options are relevant:
+
+#### tag
+
+Type: `string`
+
+The tag name for your element.
+
+#### template
+
+Type: `string` or `HTMLTemplateElement`
+
+The element that will be used as the template. Prior to the `created` callback being called, the template will be cloned and appended to the element's shadowRoot (If `useShadow` is `false` it will be appended as a child of the element).
