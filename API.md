@@ -73,7 +73,7 @@ Bram.element({
   tag: 'my-element',
   template: '#my-template',
 
-  props: ['clicks']
+  props: ['clicks'],
 
   created: function(){
     var count = this.clicks
