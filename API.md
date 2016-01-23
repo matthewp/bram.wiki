@@ -44,3 +44,12 @@ The tag name for your element.
 Type: `string` or `HTMLTemplateElement`
 
 The element that will be used as the template. Prior to the [created](#created) callback being called, the template will be cloned and appended to the element's shadowRoot (If [useShadow](#useshadow) is `false` it will be appended as a child of the element).
+
+#### useShadow
+
+Type: `boolean`
+Default: `true` 
+
+Specifies whether the [template](#template) should be attached to the custom element's `shadowRoot`. By default it will be, but if you are using the [webcomponents-lite](http://webcomponents.org/polyfills/) polyfill that doesn't support Shadow DOM, you'll want to make this false.
+
+The downside is that you cannot use the `<content>` element without Shadow DOM, but for a lot of applications it's simply not needed.
