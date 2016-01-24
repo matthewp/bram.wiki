@@ -115,7 +115,7 @@ Bram.element({
   created: function(bind, shadow){
     var clock = Rx.Observable
       .interval(500)
-      .startWith(date)
+      .startWith(new Date().getTime())
       .scan(function(date){
         return date + 500;
       })
@@ -127,3 +127,5 @@ Bram.element({
   }
 });
 ```
+
+This `clock` observable will change every 500ms with the current time. The **bind** argument provided to created is a [Bram.binding](#brambinding) object that is used to bind an observable to an element contained within your custom element.
