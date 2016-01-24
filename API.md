@@ -32,6 +32,7 @@ An object with the options used to create your element. The following options ar
 - [created](#created)
 - [attached](#attached)
 - [detached](#detached)
+- [proto](#proto)
 
 #### tag
 
@@ -96,4 +97,33 @@ Will produce:
 Count: 1
 Count: 2
 Count: 3
+```
+
+#### created
+
+Type: `function`
+
+Represents a callback that will be called when the element is created, such as via `document.createElement('my-element')`. If the element is already statically in the page the **created** callback will still be called as the page loads.
+
+Of the three lifecycle callbacks, created, attached, and detached, created is the most important and is where you will want to set up the logic of your element. Here's an example usage:
+
+```js
+Bram.element({
+  tag: "time-counter",
+  template: "#some-template",
+
+  created: function(bind, shadow){
+    var clock = Rx.Observable
+      .interval(500)
+      .startWith(date)
+      .scan(function(date){
+        return date + 500;
+      })
+      .map(function(v){
+        return new Date(v + 1000);
+      });
+
+    bind('.time').text(clock);
+  }
+});
 ```
