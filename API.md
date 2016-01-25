@@ -129,3 +129,27 @@ Bram.element({
 ```
 
 This `clock` observable will change every 500ms with the current time. The **bind** argument provided to created is a [Bram.binding](#brambinding) object that is used to bind an observable to an element contained within your custom element.
+
+#### attached
+
+Type: `function`
+
+A lifecycle callback that is called when the element is attached to the DOM, such as when it is inserted.
+
+```js
+var el = document.createElement('my-element'); // created called
+document.body.appendChild(el); // attached called
+```
+
+#### detached
+
+Type: `function`
+
+A lifecycle callback that is called when the element is detached (removed) from the DOM.
+
+```js
+var el = document.querySelector('my-element');
+el.parentNode.removeChild(el); // detached called
+```
+
+#### proto
