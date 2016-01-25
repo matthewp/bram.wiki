@@ -169,4 +169,6 @@ Bram.element({
     }
   }
 });
+
+document.createElement('color-chooser').color; // -> blue
 ```
