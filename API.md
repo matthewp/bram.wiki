@@ -153,3 +153,20 @@ el.parentNode.removeChild(el); // detached called
 ```
 
 #### proto
+
+Type: `object`
+
+Represents your custom element's **prototype**. Add any functions or getter/setters here that you would like to be exposed, essentially representing your element's public API.
+
+```js
+Bram.element({
+  tag: 'color-chooser',
+  template: '#color-template',
+
+  proto: {
+    get color() {
+      return this.getAttribute('color') || 'blue'; // default to blue
+    }
+  }
+});
+```
