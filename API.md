@@ -172,3 +172,39 @@ Bram.element({
 
 document.createElement('color-chooser').color; // -> blue
 ```
+
+## Bram.listen
+
+Creates an Observable that will receive any global events emitted. Use this as your central event bus, deriving specific properties and/or a global application state based on this. For example:
+
+```js
+var events = Bram.listen();
+
+var notifications = events.filter(ev => ev.type === 'notification');
+var todos = events.filter(ev => ev.type === 'todo');
+
+Bram.element({
+  tag: 'notification-center',
+  template: '#some-template',
+
+  create: function(){
+    var notificationEvent = Rx.Observable.fromPromise(getNotifications())
+      .map(data => ({ type: 'notification', data: data }));
+
+    Bram.send(this, notificationEvent);
+  }
+});
+
+Bram.element({
+  tag: 'todo-form',
+  template: '#some-todos',
+
+  created: function(bind, shadow) {
+    var el = shadow.querySelector('#add-todo');
+    var addTodos = Rx.Observable.fromEvent(el, 'click')
+      .map(() => ({ type: 'todo', text: 'some todo' }));
+
+    Bram.send(this, addTodos);
+  }
+});
+```
