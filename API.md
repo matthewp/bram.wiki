@@ -262,4 +262,16 @@ bind('.name').value(nameObservable);
 
 ### Bram.Binding#condAttr
 
-Set
+Type: `function`
+
+Sets a boolean attribute when an observable is truthy.
+
+```js
+var toggle = Rx.Observable.fromEvent(button, 'click')
+  .scan(value => !value)
+  .startWith(true);
+
+bind('input').condAttr('hidden', toggle);
+```
+
+This will add the `hidden` attribute when `toggle`'s value is true and remove the attribute when `toggle`'s value is false. Each time the button is clicked the value is changed.
