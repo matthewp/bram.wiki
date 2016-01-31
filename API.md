@@ -260,6 +260,21 @@ Bind an observable to an element's `value` (such as input elements).
 bind('.name').value(nameObservable);
 ```
 
+### Bram.Binding#attr
+
+Type: `function`
+
+Binds an attribute's value to an Observable.
+
+```js
+var color = Rx.Observable.just('blue')
+  .map(value => `color:${value};`);
+
+bind('.name').attr('style', color);
+```
+
+This sets the element's style attribute to `color:blue;`.
+
 ### Bram.Binding#condAttr
 
 Type: `function`
