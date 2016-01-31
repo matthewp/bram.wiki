@@ -5,6 +5,7 @@
 - [Bram.send](#bramsend)
 
 - [Bram.Binding](#brambinding)
+  - [.text()]()
 
 ## Bram.element(options)
 
@@ -233,3 +234,5 @@ Bram.element({
 ```
 
 In this example the name observable is bound to the `.name` selector that is a child of the element.
+
+### Bram.Binding#text
