@@ -5,7 +5,12 @@
 - [Bram.send](#bramsend)
 
 - [Bram.Binding](#brambinding)
-  - [.text()]()
+  - [.text()](#brambindingtext)
+  - [.value()](#brambindingvalue)
+  - [.attr()](#brambindingattr)
+  - [.condAttr()](#brambindingcondattr)
+  - [.hideWhen()](#brambindinghidewhen)
+  - [.list()](#brambindinglist)
 
 ## Bram.element(options)
 
