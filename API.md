@@ -236,3 +236,25 @@ Bram.element({
 In this example the name observable is bound to the `.name` selector that is a child of the element.
 
 ### Bram.Binding#text
+
+Type: `function`
+
+Bind an observable to an element's textContent:
+
+```js
+bind('.name').text(nameObservable);
+```
+
+### Bram.Binding#value
+
+Type: `function`
+
+Bind an observable to an element's `value` (such as input elements).
+
+```js
+bind('.name').value(nameObservable);
+```
+
+### Bram.Binding#condAttr
+
+Set
