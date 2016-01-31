@@ -103,6 +103,9 @@ Count: 3
 
 Type: `function`
 
+Param: [bind](#brambinding)
+Param: shadow (DocumentFragment)
+
 Represents a callback that will be called when the element is created, such as via `document.createElement('my-element')`. If the element is already statically in the page the **created** callback will still be called as the page loads.
 
 Of the three lifecycle callbacks, created, attached, and detached, created is the most important and is where you will want to set up the logic of your element. Here's an example usage:
@@ -208,3 +211,25 @@ Bram.element({
   }
 });
 ```
+
+## Bram.Binding
+
+Type: `function`
+
+**Bram.Binding** is an object that is used to connect DOM elements to observables so that any changes to the observable will reflect in the DOM element. This allows us to use plain, static, `<template>` elements without strange binding syntax.
+
+Instead binding takes place in the [created](#created) callback. The first argument of created is a function that creates Bram.Binding objects:
+
+```js
+Bram.element({
+  tag: 'my-element',
+  template: '#some-template',
+  created: function(bind) {
+    var name = Rx.Observable.from('Bram');
+
+    bind('.name').text(name);
+  }
+});
+```
+
+In this example the name observable is bound to the `.name` selector that is a child of the element.
