@@ -9,6 +9,7 @@
   - [.value()](#brambindingvalue)
   - [.attr()](#brambindingattr)
   - [.condAttr()](#brambindingcondattr)
+  - [.when()](#brambindingwhen)
   - [.hideWhen()](#brambindinghidewhen)
   - [.list()](#brambindinglist)
 
