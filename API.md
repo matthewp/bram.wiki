@@ -290,3 +290,17 @@ bind('input').condAttr('hidden', toggle);
 ```
 
 This will add the `hidden` attribute when `toggle`'s value is true and remove the attribute when `toggle`'s value is false. Each time the button is clicked the value is changed.
+
+### Bram.Binding#when
+
+**TODO**
+
+### Bram.Binding#hideWhen
+
+Hides an element when an Observable's value is truthy. Use this to hide a section of HTML. If you want to prevent the HTML from being created then use [.when()](#brambindingwhen) instead.
+
+The [tabs example](https://github.com/matthewp/bram/blob/master/examples/tabs/tabs.js#L9) shows usage of hideWhen.
+
+### Bram.Binding#list
+
+**TODO**
