@@ -330,4 +330,39 @@ The [tabs example](https://github.com/matthewp/bram/blob/master/examples/tabs/ta
 
 ### Bram.Binding#list
 
-**TODO**
+Type: `function`
+
+Param: Observable
+
+Param: Object (options)
+
+Param: `function` (callback)
+
+Bind a list to an element using a template for each item in the list. Given a **key** this will make the minimal changes needed to update the DOM.
+
+```html
+<template id="person">
+  <li>
+    <span class="first"></span>
+    <span class="last"></span>
+  </li>
+</template>
+
+<ul class="people"></ul>
+```
+
+```js
+var people = Rx.Observable.just([
+  { id: 1, first: 'Bram', last: 'Stoker' },
+  { id: 2, first: 'Mary', last: 'Shelley' },
+  { id: 3, first: 'Gaston', last: 'Leroux' }
+]);
+
+bind('.people').list(people, {
+  template: '#person',
+  key: 'id'
+}, function(el, person){
+  el.querySelector('.first').textContent = person.first;
+  el.querySelector('.last').textContent = person.last;
+});
+```
