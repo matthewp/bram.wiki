@@ -294,9 +294,35 @@ This will add the `hidden` attribute when `toggle`'s value is true and remove th
 
 ### Bram.Binding#when
 
-**TODO**
+Type: `function`
+
+Param: Observable
+
+Param: String|HTMLTemplateElement
+
+Param: `function`
+
+Apply clone and insert a template whenever an observable is truthy.
+
+```html
+<template id="name-template">
+  <span class="first"></span>
+</template>
+```
+
+```js
+var firstName = Rx.Observable.just('Matthew');
+var showName = Rx.Observable.just(true);
+
+bind('.name').when(showName, '#name-template', function(bind){
+  bind('.first').text(firstName);
+});
+```
+
 
 ### Bram.Binding#hideWhen
+
+Type: `function`
 
 Hides an element when an Observable's value is truthy. Use this to hide a section of HTML. If you want to prevent the HTML from being created then use [.when()](#brambindingwhen) instead.
 
