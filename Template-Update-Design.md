@@ -1,0 +1,1 @@
+This presents an idea for a new way to do templating that doesn't rely on the evented observable model. It is based on how Glimmer works.
